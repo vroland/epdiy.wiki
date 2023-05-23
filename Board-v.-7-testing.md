@@ -32,6 +32,7 @@ Hence we will just see a grayscale image, till we figure out how to add Color, a
 In order to do that I will take as a master reference, the work of [Wenting Zhang who worked with DES color displays](https://github.com/zephray/NekoInk/wiki/Understanding-color-screens), and I consider as a master professor both in Hardware and Software understanding how things work. Big hats off and respect to him and EPDiy for opening the doors to test 16-bit displays. This will open so many possibilities!
 
 
+
 This notes are written by EPDiy collaborator Martin Fasani.
 
 Thanks a lot Valentin for the opportunity of testing this **awesome Hardware**
