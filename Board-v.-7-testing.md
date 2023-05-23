@@ -129,10 +129,9 @@ void color_test() {
   enum EpdDrawError _err = epd_hl_update_screen(&hl, MODE_GC16, temperature);
   epd_poweroff();
 }
-
-
 ```
 
+Results of trying R and G colors on in [this tweet](https://twitter.com/martinfasani/status/1661140532285050880)
 
 This notes are written by EPDiy collaborator Martin Fasani.
 
