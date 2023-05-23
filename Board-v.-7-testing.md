@@ -31,6 +31,106 @@ Also this is a color epaper so it has a Color filter on top that is not being us
 Hence we will just see a grayscale image, till we figure out how to add Color, as a setting in EPDiy component. 
 In order to do that I will take as a master reference, the work of [Wenting Zhang who worked with DES color displays](https://github.com/zephray/NekoInk/wiki/Understanding-color-screens), and I consider as a master professor both in Hardware and Software understanding how things work. Big hats off and respect to him and EPDiy for opening the doors to test 16-bit displays. This will open so many possibilities!
 
+### Testing displays with a color filter pattern
+
+![BGR color filter](https://github.com/vroland/epdiy/assets/2692928/a6e773ab-9c9a-494f-9f96-26f0983e234b)
+
+This is my very basic test just to see how colors are made:
+
+```C
+void color_test() {
+  EpdRect epd_area = {
+      .x = 0,
+      .y = 0,
+      .width = EPD_WIDTH,
+      .height = EPD_HEIGHT
+  };
+
+  uint8_t color = 0;
+  /**
+   * @brief PATTERN
+   * pix1     2    3  X
+   *    B     G    R  row:1
+   *    G     R    B  row:2
+   *    R     B    G  row:3
+   */
+  uint8_t advance_y = 1;
+  uint8_t advance_x = 1;
+  int color_on = 255;
+  int color_of = 0;
+
+  for (uint16_t y=1; y<epd_area.height; y++) {
+
+    for (uint16_t x=1; x<500; x++) {
+      color = 0;
+      if (advance_y == 1) {
+        switch (advance_x)
+        {
+        case 1:
+          /* R */
+          color = color_on;
+          break;
+        case 2:
+          /* B */
+          color = color_of;
+          break;
+        case 3:
+          /* G */
+          color = color_on;
+          break;
+        }
+      } else if (advance_y == 2) {
+        switch (advance_x)
+        {
+        case 1:
+          /* B */
+          color = color_of;
+          break;
+        case 2:
+          /* G */
+          color = color_on;
+          break;
+        case 3:
+          /* R */
+          color = color_on;
+          break;
+        }
+      } else {
+        switch (advance_x)
+        {
+        case 1:
+          /* G */
+          color = color_on;
+          break;
+        case 2:
+          /* R */
+          color = color_on;
+          break;
+        case 3:
+          /* B */
+          color = color_of;
+          break;
+        }  
+      }
+      advance_x++;
+      if (advance_x ==4)  advance_x=1;
+
+      epd_draw_pixel(x, y, color, hl.front_fb);
+    }
+    advance_y++;
+    if (advance_y ==4)  advance_y=1;
+    vTaskDelay(1);
+  }
+
+  epd_poweron();
+  // Color test
+  
+  enum EpdDrawError _err = epd_hl_update_screen(&hl, MODE_GC16, temperature);
+  epd_poweroff();
+}
+
+
+```
 
 
 This notes are written by EPDiy collaborator Martin Fasani.
