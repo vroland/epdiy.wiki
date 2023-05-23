@@ -19,10 +19,12 @@ https://github.com/vroland/epdiy/blob/s3_lcd/src/epd_driver/board/epd_board_s3_p
 
 Sending this buffer statistics. Note that I'm just drawing the dragon so it's not using the whole display:
 
-I (11686) epdiy: calculating diff..
-I (12766) epdiy: highlevel diff area: x: 0, y: 0, w: 1200, h: 825
-I (12766) epdiy: starting update, phases: 30
+```
+epdiy: calculating diff..
+epdiy: highlevel diff area: x: 0, y: 0, w: 1200, h: 825
+epdiy: starting update, phases: 30
 Actual draw took 2232ms.
+```
 
 Also this is a color epaper so it has a Color filter on top that is not being used at all. 
 
