@@ -99,16 +99,13 @@ void color_test() {
       } else {
         switch (advance_x)
         {
-        case 1:
-          /* G */
+        case 1:// G
           color = color_on;
           break;
-        case 2:
-          /* R */
+        case 2:// R
           color = color_on;
           break;
-        case 3:
-          /* B */
+        case 3:// B
           color = color_of;
           break;
         }  
@@ -131,7 +128,7 @@ void color_test() {
 }
 ```
 
-Results of trying R and G colors on in [this tweet](https://twitter.com/martinfasani/status/1661140532285050880)
+Results of trying Blue and G colors on in [this tweet](https://twitter.com/martinfasani/status/1661140532285050880)
 
 This notes are written by EPDiy collaborator Martin Fasani.
 
