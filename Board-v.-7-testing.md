@@ -136,4 +136,4 @@ void color_test() {
 
 This notes are written by EPDiy collaborator Martin Fasani.
 
-Thanks a lot Valentin for the opportunity of testing this **awesome Hardware**
+Thanks a lot Valentin for designing and giving me the opportunity to test this **awesome Hardware**
