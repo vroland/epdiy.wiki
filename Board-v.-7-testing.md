@@ -3,7 +3,7 @@ In this page will try to document my tests with EPDiy V7 16 bit data bus capable
 I currently have only a 10.1 inch e-paper display DES full color large 2232x1680, [GDEW101C01](https://www.good-display.com/product/385.html)
 
 This are my settings for:
-https://github.com/vroland/epdiy/blob/s3_lcd/src/epd_driver/board/epd_board_s3_prototype.c
+src/epd_driver/board/epd_board_s3_prototype.c
 
 ```C
     /* 16 bus_width settings */
