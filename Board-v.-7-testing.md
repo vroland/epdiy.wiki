@@ -1,4 +1,4 @@
-This is my personal page for testing V7 16 bit data bus capable board. 
+In this page will try to document my tests with EPDiy V7 16 bit data bus capable board (s3_lcd branch)
 
 I currently have only a 10.1 inch e-paper display DES full color large 2232x1680, [GDEW101C01](https://www.good-display.com/product/385.html)
 
@@ -8,13 +8,14 @@ https://github.com/vroland/epdiy/blob/s3_lcd/src/epd_driver/board/epd_board_s3_p
 ```C
     /* 16 bus_width settings */
      LcdEpdConfig_t config = {
-        .pixel_clock = 8 * 1000 * 1000,
+        .pixel_clock = 6 * 1000 * 1000,
         .ckv_high_time = 30,
         .line_front_porch = 4,
         .le_high_time = 4,
         .bus_width = 16,
         .bus = lcd_config,
     };
+// up to 8 MHz pixel_clock seems to work but sometimes it hangs
 ```
 
 Sending this buffer statistics. Note that I'm just drawing the dragon so it's not using the whole display:
