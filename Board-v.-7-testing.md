@@ -50,6 +50,7 @@ void color_test() {
   uint8_t color = 0;
   /**
    * @brief PATTERN
+   NOTE: Not sure if top-left corner starts in Blue with row:1 pattern but for sure the succession is BGR-GRB-RBG
    * pix1     2    3  X
    *    B     G    R  row:1
    *    G     R    B  row:2
@@ -67,32 +68,26 @@ void color_test() {
       if (advance_y == 1) {
         switch (advance_x)
         {
-        case 1:
-          /* R */
+        case 1:// R
           color = color_on;
           break;
-        case 2:
-          /* B */
+        case 2:// B
           color = color_of;
           break;
-        case 3:
-          /* G */
+        case 3:// G
           color = color_on;
           break;
         }
       } else if (advance_y == 2) {
         switch (advance_x)
         {
-        case 1:
-          /* B */
+        case 1:// B
           color = color_of;
           break;
-        case 2:
-          /* G */
+        case 2:// G
           color = color_on;
           break;
-        case 3:
-          /* R */
+        case 3:// R
           color = color_on;
           break;
         }
