@@ -39,79 +39,61 @@ In order to do that I will take as a master reference, the work of [Wenting Zhan
 This is my very basic test just to see how colors are made:
 
 ```C
-void color_test() {
+/* Simple firmware for a ESP32 displaying a Color square in a DES epaper screen with CFA on top */
+#include "esp_heap_caps.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+
+#include "esp_sleep.h"
+#include "epd_driver.h"
+#include "epd_highlevel.h"
+
+EpdiyHighlevelState hl;
+int temperature = 25;
+
+uint32_t get_panel_color(int x, int y) {
+    uint8_t c = (x + (EPD_HEIGHT - y)) % 3;
+    switch (c)
+    {
+    case 0:
+      return 0; // R
+      break;
+    case 1:
+      return 2; // B
+      break;    
+    default:
+      return 1; // G
+      break;
+    }
+}
+
+int color_test() {
   EpdRect epd_area = {
       .x = 0,
       .y = 0,
-      .width = EPD_WIDTH,
+      .width = 1000-1,
       .height = EPD_HEIGHT
   };
 
   uint8_t color = 0;
   /**
    * @brief PATTERN
-   NOTE: Not sure if top-left corner starts in Blue with row:1 pattern but for sure the succession is BGR-GRB-RBG
    * pix1     2    3  X
    *    B     G    R  row:1
    *    G     R    B  row:2
    *    R     B    G  row:3
    */
-  uint8_t advance_y = 1;
-  uint8_t advance_x = 1;
-  int color_on = 255;
-  int color_of = 0;
-
   for (uint16_t y=1; y<epd_area.height; y++) {
-
-    for (uint16_t x=1; x<500; x++) {
+    for (uint16_t x=1; x<epd_area.width; x++) {
       color = 0;
-      if (advance_y == 1) {
-        switch (advance_x)
-        {
-        case 1:// R
-          color = color_on;
-          break;
-        case 2:// B
-          color = color_of;
-          break;
-        case 3:// G
-          color = color_on;
-          break;
-        }
-      } else if (advance_y == 2) {
-        switch (advance_x)
-        {
-        case 1:// B
-          color = color_of;
-          break;
-        case 2:// G
-          color = color_on;
-          break;
-        case 3:// R
-          color = color_on;
-          break;
-        }
-      } else {
-        switch (advance_x)
-        {
-        case 1:// G
-          color = color_on;
-          break;
-        case 2:// R
-          color = color_on;
-          break;
-        case 3:// B
-          color = color_of;
-          break;
-        }  
+      // 0:R 1:G 2:B
+      uint8_t getc = get_panel_color(x, y);
+      if (getc == 0) {
+        color = 255;
       }
-      advance_x++;
-      if (advance_x ==4)  advance_x=1;
-
       epd_draw_pixel(x, y, color, hl.front_fb);
     }
-    advance_y++;
-    if (advance_y ==4)  advance_y=1;
     vTaskDelay(1);
   }
 
@@ -120,6 +102,7 @@ void color_test() {
   
   enum EpdDrawError _err = epd_hl_update_screen(&hl, MODE_GC16, temperature);
   epd_poweroff();
+  return _err;
 }
 ```
 
