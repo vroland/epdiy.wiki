@@ -1,4 +1,4 @@
-Epdiy wiki
+## Epdiy wiki
 
 At the moment the only existing documentation is on [epdiy.readthedocs.io](https://epdiy.readthedocs.io/en/latest/)
 Please have a nice read over there. I will research on how to make a sync (if possible) between **readthedocs** and this github Wiki.
