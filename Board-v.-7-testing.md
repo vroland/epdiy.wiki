@@ -43,9 +43,6 @@ This is my very basic test just to see how colors are made:
 #include "esp_heap_caps.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-
-
-#include "esp_sleep.h"
 #include "epd_driver.h"
 #include "epd_highlevel.h"
 
