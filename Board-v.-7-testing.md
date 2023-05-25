@@ -132,6 +132,8 @@ This is something you can do quite easily having a Linux PowerMCU like NekoInk b
 
 #### Additional reads 
 
+[C ideas to add color support](C-ideas-to-add-color-filter-support)
+
 ```C
 // For a certain pixel, get its color component on the EPD screen,
 // return in the RSH amount to get the component
