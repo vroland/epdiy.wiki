@@ -41,3 +41,35 @@ void epd_draw_cpixel(int x, int y, uint8_t r, uint8_t g, uint8_t b, uint8_t *fra
 }
 
 ```
+
+### DEMO 1
+
+```C
+ uint8_t color_of = 255;
+  /**
+   * @brief PATTERN
+   * pix1     2    3  X
+   *    B     G    R  row:1
+   *    G     R    B  row:2
+   *    R     B    G  row:3
+   */
+  for (uint16_t y=1; y<epd_area.height; y++) {
+    for (uint16_t x=1; x<epd_area.width; x++) {
+      // x, y, r, g, b
+      if (y < 560) {
+        epd_draw_cpixel(x, y, x/10, color_of, color_of, hl.front_fb);
+      } else if (y >= 560 && y < 1120) {
+        epd_draw_cpixel(x, y, color_of, x/10, color_of, hl.front_fb);
+      } else {
+        epd_draw_cpixel(x, y, color_of, color_of, x/10, hl.front_fb);
+      }
+    }
+    vTaskDelay(1);
+  }
+```
+
+![color off to 0](https://pbs.twimg.com/media/Fw_P9hRXsAYRVgk?format=jpg)
+
+And with color_off=255 (WHITE)
+
+![color off to 0xFF](https://pbs.twimg.com/media/Fw_P9hTXsA4xyK1?format=jpg)
