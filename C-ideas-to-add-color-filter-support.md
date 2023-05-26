@@ -73,3 +73,8 @@ void epd_draw_cpixel(int x, int y, uint8_t r, uint8_t g, uint8_t b, uint8_t *fra
 And with color_off=255 (WHITE)
 
 ![color off to 0xFF](https://pbs.twimg.com/media/Fw_P9hTXsA4xyK1?format=jpg)
+
+
+Rendering a JPEG (250 Kb, low quality)
+
+![photo-apparat](https://github.com/vroland/epdiy/assets/2692928/4e1290d7-ba82-4ecd-97e0-af700a297686)
