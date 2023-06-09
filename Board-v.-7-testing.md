@@ -109,7 +109,7 @@ Results of trying Blue and G colors on in [this tweet](https://twitter.com/marti
 
 It's really hard to drive Epapers with a color filter on top (Called CFA I think)
 The challenge is not only because it has a huge buffer, considering the WIDTH*HEIGHT /2 (4 bit-per-pixel) on one of this big 10.1" from Good-Display: 
-W:2232 * H:1680/2 = 1.874.880 bytes. Almost 2 Megabytes in external PSRAM that are transmitted to the display on each full-update.
+W:2232 * H:1680/2 = 1.874.880 bytes. Almost 2 Megabytes in external PSRAM that are "diffed" from the front buffer (New image) with the back buffer (Old) and then processed to be sent via parallel. What is sent is the raw data that the panel needs and not this 4-bit pixel information.
 
 But the additional challenge is to know on what color it lands. Send it as we do with a normal grayscale image and the Colors on top won't be really seen, you will just get a normal Grayscale image.
 The pattern in the color DES from Good-Display is the following:
