@@ -1,1 +1,1 @@
-[EPDiy epaper controller](https://github.com/vroland/epdiy) WiKi rev. 1.0 Last updated May, 2023
+[epdiy.readthedocs.io](https://epdiy.readthedocs.io/en/latest/) WiKi rev. 1.0 Last updated Aug, 2023. Firmware & Hardware: **vroland** WiKi: **martinberlin** & collaborators
