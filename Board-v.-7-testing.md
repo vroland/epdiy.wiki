@@ -3,7 +3,7 @@ In this page will try to document my tests with EPDiy V7 16 bit data bus capable
 I currently have only a 10.1 inch e-paper display DES full color large 2232x1680, [GDEW101C01](https://www.good-display.com/product/385.html)
 
 This are my settings for:
-src/epd_driver/board/epd_board_s3_prototype.c
+**src/epd_driver/board/epd_board_s3_prototype.c**
 
 ```C
     /* 16 bus_width settings */
@@ -15,7 +15,7 @@ src/epd_driver/board/epd_board_s3_prototype.c
         .bus_width = 16,
         .bus = lcd_config,
     };
-// up to 8 MHz pixel_clock seems to work but sometimes it hangs
+// up to 8 MHz pixel_clock seems to work but sometimes it hangs. But please not that it is with this particular EPD GDEW101C01
 ```
 
 Sending this buffer statistics. Note that I'm just drawing the dragon so it's not using the whole display:
@@ -29,7 +29,7 @@ Actual draw took 2232ms.
 
 Also this is a color epaper so it has a Color filter on top that is not being used at all. 
 
-Hence we will just see a grayscale image, till we figure out how to add Color, as a setting in EPDiy component. 
+Hence we will just see a normal grayscale image, till we figure out how to add Color, as a setting in EPDiy component. 
 In order to do that I will take as a master reference, the work of [Wenting Zhang who worked with DES color displays](https://github.com/zephray/NekoInk/wiki/Understanding-color-screens), and I consider as a master professor both in Hardware and Software understanding how things work. Big hats off and respect to him and EPDiy for opening the doors to test 16-bit displays. This will open so many possibilities!
 
 ### Testing displays with a color filter pattern
