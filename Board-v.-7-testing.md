@@ -27,10 +27,24 @@ epdiy: starting update, phases: 30
 Actual draw took 2232ms.
 ```
 
-Also this is a color epaper so it has a Color filter on top that is not being used at all. 
+Also this is a color epaper so it has a Color filter on top that is not being used at all. Hence we will just see a normal grayscale image, till we figure out how to add Color, as a setting in EPDiy component. 
 
-Hence we will just see a normal grayscale image, till we figure out how to add Color, as a setting in EPDiy component. 
-In order to do that I will take as a master reference, the work of [Wenting Zhang who worked with DES color displays](https://github.com/zephray/NekoInk/wiki/Understanding-color-screens), and I consider as a master professor both in Hardware and Software understanding how things work. Big hats off and respect to him and EPDiy for opening the doors to test 16-bit displays. This will open so many possibilities!
+
+**New test with full color JPG image**
+
+```
+// NOTE: pixel_clock set to 8 Mhz
+decode: 4487 ms . image decompression
+www-dw: 8423 ms - download
+calculating diff..
+highlevel diff area: x: 0, y: 0, w: 2232, h: 1680
+starting update, phases: 38 actual draw took 2801ms.
+12910 ms - total time spent
+```
+
+### About color research
+
+In order to do add color support I will take as a master reference, the work of [Wenting Zhang who worked with DES color displays](https://github.com/zephray/NekoInk/wiki/Understanding-color-screens), and I consider as a master professor both in Hardware and Software understanding how things work. Big hats off and respect to him and EPDiy for opening the doors to test 16-bit displays. This will open so many possibilities!
 
 ### Testing displays with a color filter pattern
 
