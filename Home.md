@@ -14,7 +14,11 @@ Color experimentation: s3_color_research
 
 **How to build the Firmware**
 
-Make sure to let idf know you will use the S3 target MCU
+Make sure to let idf know you will use the S3 target MCU. IDF required version: 5. For Linus I add this after setting the IDF_PATH in .profile
+
+    alias prep_idf="source $IDF_PATH/export.sh"
+
+Then you can simple type **prep_idf** in the console so it calls automatically export.sh and then you can simply type **idf.py** to access the IDF toolchain.
 
     idf.py set-target esp32s3
 
