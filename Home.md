@@ -29,9 +29,14 @@ Configure the menuconfig selecting the right epdiy driver Board (V7) and the epa
 
 While there, make sure you enable PSRAM (Octal for this board)
 
-Component config --> ESP PSRAM  --> Enable SPI-connected RAM --> Config --> QUAD/OCT
+    Component config --> ESP PSRAM  --> Enable SPI-connected RAM --> Config --> QUAD/OCT
 
-Additionally: Set RAM clock speed (80MHz clock speed)
+Additionally: 
 
+    Set RAM clock speed (80MHz clock speed)
+
+    System Settings --> CPU frequency (240 MHz)
+
+    System Settings --> Data cache size (64KB)
 
 WiKi written by [Martin Fasani](https://github.com/martinberlin) & collaborators. Please send your suggestions / technical corrections to martin[AT]cale.es
