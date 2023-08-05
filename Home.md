@@ -14,7 +14,8 @@ Color experimentation: s3_color_research
 
 **How to build the Firmware**
 
-Make sure to let idf know you will use the S3 target MCU. IDF required version: 5. For Linus I add this after setting the IDF_PATH in .profile
+Make sure to let idf know you will use the S3 target MCU. **IDF required version:** 5. Other lower versions will simply not work.
+In Linux I add this after setting the IDF_PATH in .profile
 
     alias prep_idf="source $IDF_PATH/export.sh"
 
