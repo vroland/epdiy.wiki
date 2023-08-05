@@ -18,7 +18,7 @@ Make sure to let idf know you will use the S3 target MCU. IDF required version: 
 
     alias prep_idf="source $IDF_PATH/export.sh"
 
-Then you can simple type **prep_idf** in the console so it calls automatically export.sh and then you can simply type **idf.py** to access the IDF toolchain.
+Then you can simply type **prep_idf** in the console so it calls automatically export.sh and then you can simply type **idf.py** to access the IDF toolchain.
 
     idf.py set-target esp32s3
 
