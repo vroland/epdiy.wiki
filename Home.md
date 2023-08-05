@@ -31,9 +31,9 @@ While there, make sure you enable PSRAM (Octal for this board)
 
     Component config --> ESP PSRAM  --> Enable SPI-connected RAM --> Config --> QUAD/OCT
 
-Additionally: 
-
     Set RAM clock speed (80MHz clock speed)
+
+Additionally: 
 
     System Settings --> CPU frequency (240 MHz)
 
