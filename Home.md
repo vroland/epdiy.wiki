@@ -7,7 +7,7 @@ Please have a nice read over there. I will research on how to make a sync (if po
 * Letting us generate special pages with more in deep technical info or test for Boards, Displays, etc. 
 
 
-### epdiy V7
+### epdiy V7 settings
 
 Branch: [s3_lcd](https://github.com/vroland/epdiy/tree/s3_lcd)
 Color experimentation: s3_color_research
@@ -32,6 +32,8 @@ While there, make sure you enable PSRAM (Octal for this board)
     Component config --> ESP PSRAM  --> Enable SPI-connected RAM --> Config --> QUAD/OCT
 
     Set RAM clock speed (80MHz clock speed)
+
+    SPI RAM access method (Make RAM allocatable using heap_caps_malloc(..., MALLOC_CAP_SPIRAM))  
 
 Additionally: 
 
