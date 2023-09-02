@@ -39,6 +39,6 @@ Additionally:
 
     System Settings --> CPU frequency (240 MHz)
 
-    System Settings --> Data cache size (64KB)
+    System Settings --> Cache Config --> Data cache line size (64 Bytes)
 
 WiKi written by [Martin Fasani](https://github.com/martinberlin) & collaborators. Please send your suggestions / technical corrections to martin[AT]cale.es
