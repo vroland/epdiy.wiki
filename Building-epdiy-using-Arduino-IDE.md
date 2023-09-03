@@ -53,3 +53,8 @@ const EpdDisplay_t ED097TC2 = {
 ```
 
 This display works super fast using 22 Mhz parallel bus_speed in ESP-IDF v5. But will only work at 16 Mhz using Arduino IDE latest esp32 package.
+
+### Related searches to solve this issue
+
+[esp-32 forum how to use menuconfig in Arduino](https://esp32.com/viewtopic.php?t=5225)
+
