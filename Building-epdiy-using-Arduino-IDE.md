@@ -57,4 +57,6 @@ This display works super fast using 22 Mhz parallel bus_speed in ESP-IDF v5. But
 ### Related searches to solve this issue
 
 [esp-32 forum how to use menuconfig in Arduino](https://esp32.com/viewtopic.php?t=5225)
+More info in this [Espressif IDF github Issue](https://github.com/espressif/arduino-esp32/issues/4529#issuecomment-729588898)
 
+> According to https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/wifi.html#esp32-wi-fi-throughput some modifications should be made in sdkconfig in order to optimize wifi settings for better throughput. As I have understood, majority of these configurations cannot be changed for the Arduino IDE. If I am not mistaken, the only way is to change the configurations in esp-idf, recompile the libraries with updated settings, and afterwards replace libraries in Arduino with new ones. I will try and let you know.
