@@ -26,7 +26,7 @@ BOARD and Config settings:
 
 cd .arduino15/packages/esp32/hardware/esp32/2.0.11/tools/sdk/esp32s3/
 
-Attempt to add this to the sdkconfig editing the file and adding manually:
+Attempt to add this to the sdkconfig editing the file and adding manually in the **sdkconfig** file:
 
 ```
 # Comment this line
