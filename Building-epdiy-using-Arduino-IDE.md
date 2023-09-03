@@ -34,3 +34,22 @@ Attempt to add this to the sdkconfig editing the file and adding manually:
 CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
 CONFIG_ESP32S3_DATA_CACHE_LINE_SIZE=64
 ```
+
+Sadly even trying to set this data cache line size this is not working correctly for Arduino IDE.
+
+Temporary solution: 
+
+Downgrade the speed on **src/displays.c** for the displays you are using. Example:
+
+```C
+const EpdDisplay_t ED097TC2 = {
+    .width = 1200,
+    .height = 825,
+    .bus_width = 8,
+    .bus_speed = 22, // 16 works with data cache lines 32 bytes (Arduino IDE)
+    .default_waveform = &epdiy_ED097TC2,
+    .display_type = DISPLAY_TYPE_ED097TC2,
+};
+```
+
+This display works super fast using 22 Mhz parallel bus_speed in ESP-IDF v5. But will only work at 16 Mhz using Arduino IDE latest esp32 package.
