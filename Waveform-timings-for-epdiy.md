@@ -36,3 +36,4 @@ IMPORTANT Note:  Currently, **v7** ignores the timings in the epdiy waveforms, m
 
 - [Issue 226](https://github.com/vroland/epdiy/issues/226)
 - [Zephray's NekoInk project WiKi](https://github.com/zephray/NekoInk/wiki/Waveform-for-the-screen)
+- [Python waveform parser](https://github.com/aceisace/python-waveform-parser)
