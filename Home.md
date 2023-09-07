@@ -41,4 +41,23 @@ Additionally:
 
     System Settings --> Cache Config --> Data cache line size (64 Bytes)
 
+This **Data cache line size** is essential to cope with the parallel speeds proposed for different displays in **s3_lcd** branch. Leaving that in 32 bytes will force you to downgrade bus_speed in displays.c
+
+### Dynamic display setting
+
+```C
+EpdiyHighlevelState hl;
+void app_main() {
+  // Optionally check external RAM info:
+  heap_caps_print_heap_info(MALLOC_CAP_SPIRAM);
+  // Initialize the board. Settings: epdiy/boards  Display settings: displays.c  
+  epd_init(&epd_board_v6, &ED060XC3, EPD_LUT_64K);
+  // Set VCOM for boards that allow to set this in software (in mV).
+  // This will print an error if unsupported. In this case,
+  // set VCOM using the hardware potentiometer and delete this line.
+  epd_set_vcom(1560);
+  hl = epd_hl_init(WAVEFORM);
+}
+```
+
 WiKi written by [Martin Fasani](https://github.com/martinberlin) & collaborators. Please send your suggestions / technical corrections to martin[AT]cale.es
