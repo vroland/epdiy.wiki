@@ -51,7 +51,7 @@ void app_main() {
   // Optionally check external RAM info:
   heap_caps_print_heap_info(MALLOC_CAP_SPIRAM);
   // Initialize the board. Settings: epdiy/boards  Display settings: displays.c  
-  epd_init(&epd_board_v6, &ED060XC3, EPD_LUT_64K);
+  epd_init(&epd_board_v7, &ED060XC3, EPD_LUT_64K);
   // Set VCOM for boards that allow to set this in software (in mV).
   // This will print an error if unsupported. In this case,
   // set VCOM using the hardware potentiometer and delete this line.
