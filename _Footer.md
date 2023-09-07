@@ -1,1 +1,1 @@
-[epdiy.readthedocs.io](https://epdiy.readthedocs.io/en/latest/) WiKi rev. 1.0 Last updated Aug, 2023. Firmware & Hardware: **vroland** WiKi: **martinberlin** & collaborators
+[epdiy.readthedocs.io](https://epdiy.readthedocs.io/en/latest/) WiKi rev. 1.0.1 Last updated Sept, 2023. Firmware & Hardware: **vroland** WiKi: **martinberlin** & collaborators
