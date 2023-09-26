@@ -9,8 +9,8 @@ This WiKi page is under construction. Is actually only a draft of ideas until it
 A phase (row) always consists of 16 "slots", where each slot has **4 bytes**.
 Each phase determines how to pass from one pixel color to the other. For example from white to complete black, and determines whether to darken, lighten the pixel, or do nothing for each of this 16 slots. 
 This actually determines what voltages are applied +15 or -15 making the eink particle to move up (darken) or down (lighten).
-These **four bytes** actually represent tuples of 2 bits each, where these tuples represent what to do. This is just assumption, but 00 could be no-op, 01 is probably to make lighter and 10 is probably to make darker, while 11 is probably ignored or no-op again.
-So basically, a row from zephray's csv format, which looks like this:
+These **four bytes** actually represent tuples of 2 bits each, where these tuples represent what to do: 00 could be no-op, 01 is probably to make lighter and 10 is probably to make darker, while 11 is probably ignored or no-op again.
+So basically, a row from [Zephray's](https://github.com/zephray/NekoInk/wiki) csv format, which looks like this:
 0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0 represents the operations needed to go from white to black are actually encoded in a column(?) in the epdiy header.
 e.g. 2,2,0,0 would become 10, 10, 00, 00 in binary (10100000) which equals to 0xA0 in hex. Hence, 16 operations can be packed into 4 bytes. 
 
