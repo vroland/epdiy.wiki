@@ -60,4 +60,9 @@ void app_main() {
 }
 ```
 
+### Documentation references
+
+[Improving Overall Speed in Espressif MCUs](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/performance/speed.html#improving-overall-speed)
+
+
 WiKi written by [Martin Fasani](https://github.com/martinberlin) & collaborators. Please send your suggestions / technical corrections to martin[AT]cale.es
