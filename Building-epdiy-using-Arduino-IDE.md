@@ -17,10 +17,11 @@ git checkout s3_lcd
 
 That's it!  Restarting the Arduino IDE you should already have the epdiy library installed and you should see examples. 
 
-BOARD and Config settings:
+Board and Config settings:
 
 1. Make sure you have the latest board updates from Espressif. Just open **Boards Manager** and search "Espressif". Then update to the latest version of **ESP32 by Espressif Systems** (At the time of writing this: 2.0.11)
 2. If you are using the latest epdiy v7 then you need to use ESP32S3 with PSRAM. And also an additional important setting: Tools -> PSRAM -> OPI PSRAM
+3. Board selection: **ESP32S3 Dev Module** worked just fine for me
 
 ### Updating the cache line size to 64 bytes
 
