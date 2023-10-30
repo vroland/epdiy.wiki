@@ -26,7 +26,9 @@ Board and Config settings:
 
 ### Updating the cache line size to 64 bytes
 
-cd .arduino15/packages/esp32/hardware/esp32/2.0.11/tools/sdk/esp32s3/
+No need to read this since does not work. But I leave it since it was my 1st attempt. Arduino uses pre-compiled libraries so updating a config text file won't do it.
+
+     cd .arduino15/packages/esp32/hardware/esp32/2.0.11/tools/sdk/esp32s3/
 
 Attempt to add this to the sdkconfig editing the file and adding manually in the **sdkconfig** file:
 
