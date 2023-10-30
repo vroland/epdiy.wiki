@@ -11,6 +11,7 @@ There entering by command line, clone the repository:
 ```
 cd /home/martin/Arduino/libraries
 git clone https://github.com/vroland/epdiy.git
+
 // Let's switch to our desired branch
 git checkout s3_lcd
 ```
