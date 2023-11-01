@@ -9,7 +9,7 @@ Please have a nice read over there. I will research on how to make a sync, if po
 
 ### epdiy V7 settings
 
-Branch: [s3_lcd](https://github.com/vroland/epdiy/tree/s3_lcd)
+Branch: [master](https://github.com/vroland/epdiy)
 Color experimentation: _s3_color_implementation_
 
 **How to build the Firmware**
