@@ -33,15 +33,13 @@ While there, make sure you enable PSRAM (Octal for this board)
 
     Set RAM clock speed (80MHz clock speed)
 
-    SPI RAM access method (Make RAM allocatable using heap_caps_malloc(..., MALLOC_CAP_SPIRAM))  
-
 Additionally: 
 
     System Settings --> CPU frequency (240 MHz)
 
     System Settings --> Cache Config --> Data cache line size (64 Bytes)
 
-This **Data cache line size** is essential to cope with the parallel speeds proposed for different displays in **s3_lcd** branch. Leaving that in 32 bytes will force you to downgrade bus_speed in displays.c
+This **Data cache line size** is essential to cope with the parallel speeds proposed for different displays when using the new [version 7 board](https://github.com/vroland/epdiy-hardware/tree/main/epdiy-v7). Leaving that in 32 bytes will force you to downgrade bus_speed in displays.c
 
 ### Dynamic display setting
 
