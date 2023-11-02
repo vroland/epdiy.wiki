@@ -23,7 +23,7 @@ Then you can simply type **prep_idf** in the console so it calls automatically e
 
     idf.py set-target esp32s3
 
-Configure the menuconfig selecting the right epdiy driver Board (V7) and the epaper you are testing
+Check the menuconfig settings just to make sure they are correct. Usually in the examples just setting the target to **esp32s3** should take the right defaults:
 
     idf.py menuconfig
 
