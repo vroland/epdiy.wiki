@@ -1,6 +1,6 @@
 version 7 of the PCB is using the new LCD module of Espressif. 
 
-This brings more speed because S3 is faster than ESP32. There are also some new errors if speed of LCD transmission is to much.
+### List of common errors
 
 
 **Assert failed: retrieve_line_isr**
