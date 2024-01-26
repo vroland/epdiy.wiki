@@ -1,6 +1,6 @@
 version 7 of the PCB is using the new LCD module of Espressif. 
 
-### List of common errors
+### retrieve_line_isr
 
 
 **Assert failed: retrieve_line_isr**
