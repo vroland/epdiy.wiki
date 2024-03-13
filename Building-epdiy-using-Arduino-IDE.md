@@ -1,7 +1,8 @@
 ## Adding epdiy as an Arduino library
 
 
-Please use latest branch, still not merged: **s3_lcd**, since there are the latest updates (soon in master)
+Please use the default branch of the repository: **main**
+
 Add it as a library navigating to that folder, in mine since I use Linux, is the following:
 
 _/home/martin/Arduino/libraries_ (Depending on your OS this can be different)
