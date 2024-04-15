@@ -33,6 +33,8 @@ While there, make sure you enable PSRAM (Octal for this board)
 
     Set RAM clock speed (80MHz clock speed)
 
+NOTE: You can go to 120 Mhz RAM clock speed ticking the "Experimental settings" but that didn't prove for me to make much of a difference
+
 Additionally: 
 
     System Settings --> CPU frequency (240 MHz)
