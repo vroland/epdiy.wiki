@@ -6,7 +6,7 @@ Here we can see just the display being cleaned: _epd_fullclear()_ and the dragon
 
 ![dragon_4V](https://github.com/vroland/epdiy/assets/2692928/59ba214e-eed5-493e-b860-f4f1d2f7fa8b)
 
-**www-image example**
+### www-image example
 
 A higher consumption one since uses Wi-Fi. In this image you can see ESP32-S3 downloading a [JPG image](https://github.com/vroland/epdiy/tree/main/examples/www-image)
 
