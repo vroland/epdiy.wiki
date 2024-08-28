@@ -1,6 +1,6 @@
 On [Pull Request 349](https://github.com/vroland/epdiy/pull/349) there is support for latest IDF up to date.
 
-However even after a clean install of IDF 5.3 I still get the following error:
+**However even after a clean install of IDF 5.3 I still get the following error:**
 
 assert failed: 0x4037d5c7
 0x4037d5c7: prvInitialiseNewTask at /home/martin/esp/esp-idf/components/freertos/FreeRTOS-Kernel/tasks.c:1088 (discriminator 1)
