@@ -12,4 +12,4 @@ The fix for that is to edit that line and add +1 like this:
 configASSERT( uxPriority < configMAX_PRIORITIES +1);
 ```
 
-![Grayscale demo](https://private-user-images.githubusercontent.com/4463497/361432253-800e9515-f593-4d1b-8685-8e4b618ec3b5.png)
+<img width="758" alt="grayscale-demo rotated" src="https://github.com/user-attachments/assets/f8177956-a2f7-4fe1-aadd-e521766efb93">
