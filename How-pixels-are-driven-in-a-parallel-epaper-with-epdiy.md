@@ -38,12 +38,25 @@ The "Select row" driver is the easy one. Best explained in EssentialScrap:
 
 [Gate driver in action (Video)](https://essentialscrap.com/eink/eink_walking_dot.webm)
 
+> to start a frame, you toggle GMODE (gate output enable) high and activate SPV (start pulse vertical, active low) for one CKV clock cycle. After that you toggle CKV for each row you want to advance. It seems that the gate driver is only on while the CKV is high, and also that the on-off ratio of CKV is important. It seems necessary to have CKV off much longer than it is on, otherwise the image leaks to other rows also.
+
 
 ### Source driver
 
 This is the driver that actually drives the pixels itself applying the **higher** voltages. This part is for me the critical point about why this displays are particularly hard to drive:
 
-> to start a frame, you toggle GMODE (gate output enable) high and activate SPV (start pulse vertical, active low) for one CKV clock cycle. After that you toggle CKV for each row you want to advance. It seems that the gate driver is only on while the CKV is high, and also that the on-off ratio of CKV is important. It seems necessary to have CKV off much longer than it is on, otherwise the image leaks to other rows also.
+> You shift in 800 pixels of data, 2 bits per pixel. After all the data is in the shift register, you pulse the latch enable to store it into the latch. Then you pulse the output enable when you want to write out the row. 
 
 This part that is documented with more details in Petteri's website is the one that defines how the image is displayed and particularly the grays.
 
+| Bit 1 | Bit 0 | Action |
+| --- | --- | --- |
+| 0 | 0 | No action |
+| 0 | 1 | Darken   |
+| 1 | 0 | Lighten  |
+| 1 | 1 | No action |
+
+As you can see you can only "darken" or "lighten" a specific pixel. All the rest should be done with many passes. For example if you apply Darken to the first row pixels 4 times and the one below only 2 times, starting from pure white, while sending a 00 to all lines below:
+Then the first one will be darker than the one below. The other rows will be still white.
+
+The same to do a partial upgrade, you will shift the Gate driver to the area it needs to be updated, then send 00 (No ops) till you find the beginning of the rectangle, and send only the relevant rows to that part of the line that needs to be updated. Repeating the same action in the row below and so on till the rectangle you want to update is covered. 
