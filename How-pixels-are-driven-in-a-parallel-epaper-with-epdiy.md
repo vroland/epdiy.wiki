@@ -6,6 +6,9 @@ It's important to know that the Clock CKV in epdiy is controlled using the RMT d
 Relevant code section in lcd_driver.c
 https://github.com/vroland/epdiy/blob/main/src/output_lcd/lcd_driver.c#L156-L162
 
+In ESP32S3 the LCD module is used to send the parallel data using RGB LCD mode:
+https://github.com/vroland/epdiy/blob/main/src/output_lcd/lcd_driver.c#L519-L526
+
 ### Voltages are Applied though A Transistor Matrix
 
 ![eink_panel electrical schematic](https://github.com/user-attachments/assets/218cd56d-dc93-4559-b1fd-48d040bedb8c)
