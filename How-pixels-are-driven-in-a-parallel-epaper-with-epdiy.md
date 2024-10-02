@@ -1,5 +1,10 @@
 This page will be created in several days, in sections, that will be slowly build while the code is analyzed.
 The basics have been outlined by Petteri in [blog EssentialScrap](https://essentialscrap.com/eink/waveforms.html)
+I will try to describe here on my own words and research how this is done with epdiy v7 (ESP32S3 version). If you find mistakes please send me your critics, corrections or anything you want to make your point to **martin(AT)cale.es**
+
+It's important to know that the Clock CKV in epdiy is controlled using the RMT driver. 
+Relevant code section in lcd_driver.c
+https://github.com/vroland/epdiy/blob/main/src/output_lcd/lcd_driver.c#L156-L162
 
 ### Voltages are Applied though A Transistor Matrix
 
@@ -18,6 +23,7 @@ The "Select row" driver is the easy one. Best explained in EssentialScrap:
 > How Gate driver works: You shift in a single "1" bit, and then "0" bits every time you want to advance to the next row. The "1" bit will shift through the register until it falls off the far end. 
 
 [Gate driver in action (Video)](https://essentialscrap.com/eink/eink_walking_dot.webm)
+
 
 ### Source driver
 
