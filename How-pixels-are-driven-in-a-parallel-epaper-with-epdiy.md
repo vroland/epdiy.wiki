@@ -56,6 +56,15 @@ This part that is documented with more details in Petteri's website is the one t
 | 1 | 0 | Lighten  |
 | 1 | 1 | No action |
 
+You can see also this lookup table reflected in lut.h
+
+```C
+// Make a block of 4 pixels lighter on the EPD.
+#define CLEAR_BYTE 0B10101010
+// Make a block of 4 pixels darker on the EPD.
+#define DARK_BYTE 0B01010101
+```
+
 As you can see you can only "darken" or "lighten" a specific pixel. All the rest should be done with many passes. For example if you apply Darken to the first row pixels 4 times and the one below only 2 times, starting from pure white, while sending a 00 to all lines below:
 Then the first one will be darker than the one below. The other rows will be still white.
 
