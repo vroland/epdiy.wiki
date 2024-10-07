@@ -65,7 +65,7 @@ You can see also this lookup table reflected in lut.h
 #define DARK_BYTE 0B01010101
 ```
 
-As you can see you can only "darken" or "lighten" a specific pixel. All the rest should be done with many passes (Called Frames in epdiy). For example if you apply Darken to the first row pixels 4 times and the one below only 2 times, starting from pure white, while sending a 00 to all lines below:
+As you can see you can only "darken" or "lighten" a specific pixel. All the rest should be done with many passes (Called Frames or _Phases_ in epdiy). For example if you apply Darken to the first row pixels 4 times and the one below only 2 times, starting from pure white, while sending a 00 to all lines below:
 Then the first one will be darker than the one below. The other rows will be still white.
 
 The same to do a partial upgrade, you will shift the Gate driver to the area it needs to be updated, then send 00 (No ops) till you find the beginning of the rectangle, and send only the relevant rows to that part of the line that needs to be updated. Repeating the same action in the row below and so on till the rectangle you want to update is covered. 
