@@ -11,7 +11,7 @@ In ESP32S3 the LCD module is used to send the parallel data using RGB LCD mode:
 
 https://github.com/vroland/epdiy/blob/main/src/output_lcd/lcd_driver.c#L519-L526
 
-### Voltages are Applied though A Transistor Matrix
+### Voltages are Applied though a Transistor Matrix
 
 ![eink_panel electrical schematic](https://github.com/user-attachments/assets/218cd56d-dc93-4559-b1fd-48d040bedb8c)
 
@@ -75,4 +75,46 @@ Where the rendering takes place:
 
 The line queue logic:
 [/output_common/line_queue.c](https://github.com/vroland/epdiy/blob/main/src/output_common/line_queue.c)
+
+### Q & A Section
+
+This was answered with Valentin help since I'm not the best with the timings & driving part.
+
+Q **GATE driver - where is the part in the code that selects the row?**
+
+The row is selected by the RMT signal that is output to CKV. In the ESP32-S3,
+we just configure it once and then let it repeat for the number of rows:
+
+https://github.com/vroland/epdiy/blob/main/src/output_lcd/lcd_driver.c#L681-L683
+
+Because the LCD peripheral outputs lines at a fixed rate, we can just configure the signals in a way that they always are in sync.
+
+Q **How are the waveforms timings working in v7 S3 version?**
+
+Currently, V7 uses a static timing that is configurable per display:
+
+https://github.com/vroland/epdiy/blob/main/src/output_lcd/lcd_driver.c#L170
+
+I.e., it does not vary by waveform. This is how the vendor waveforms work, all phases have the same time. It's not impossible to also implement the timings with V7, I just didn't do it yet.
+Instead of the timings, the vendor waveforms use many cycles of black or white and use the non-linearity of in the movements of the particles to achieve the desired grayscale without varying the timings.
+(NOTE: Prior v7, also non S3 version, the waveforms have some timings in the data. This is not implemented so far and like this is how Waveforms work in another controllers) 
+
+Q **What are values in existing waveforms that are picked up by the code, and where are this timings taking place, so we can draw using grayscales?**
+
+Only for our own, pre V7 waveforms, the waveforms are constructed in a way that the timings are doing the grayscale. There it is just the longer, the darker (or lighter). With V7, it's rather **"the more times we output black, the darker it gets"**.
+
+Q **_MODE_GC16_ should somehow respect waveform matrix instructions to go from GRAY1 to GRAY2, can you please explain in more detail?**
+
+When going from gray 1 to gray 2, we have to do it by doing a specific sequence of driving white / black a specific number of times to arrive at the desired grayscale. The waveform is a big table, that tells you depending on
+temperature and mode, how many steps you need to take (called phases).
+And then, to do an update you drive a frame to the display for each phase. For each step ("phase") in this update process there is a subtable (in the code referred to as the LUT), that tells you for eacg gray1 abd gray2, what you should do in that phase for that pixel: 
+
+**Drive white, black, or no-op.**
+We do that until we completed all the phases, at which point the update is complete.
+
+Q **Even if we see it happening in all the display, really the update happens row by row, right?**
+
+Yes, it happens row by row, but when scanning the matrix we only apply a charge to the row as far as I know, and then the particles start moving much slower, that's why at the speed we are usually updating it looks like
+everything is moving at once.
+
 
