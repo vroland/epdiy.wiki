@@ -8,7 +8,7 @@ The question came out in [Issue 393](https://github.com/vroland/epdiy/issues/393
 
    > Would it be possible to detect a smashed epaper display by reading this value and compare it against a certain threshold value?
 
-Here we will document how we arrived to the conclusion that it could be used for broken diplay detection albeit not with 99.9% of accuracy.
+Here we will document how we arrived to the conclusion that it could be used for broken display detection albeit not with 99.9% of accuracy.
 
 For starters I will reproduce exactly what is stated on page 21 of the official Texas Instruments datasheet:
 
