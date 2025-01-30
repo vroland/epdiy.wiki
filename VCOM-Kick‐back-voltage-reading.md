@@ -36,7 +36,18 @@ Codewise I will document this further adding a PR that will enable sending this 
 My thesis is that normal VCOM values for different Display I tested ranged from 270 mV to 550 mV (Is really not the real VCOM from fabricant, is just a reference voltage reading). 
 When you break the Glass substrate with a hammer or crack that joins the various layers, you are really making a short circuit, connecting VCOM with it's nearest layer. Now this is pure theory just backed up by our experience documenting this feature (Check [video here](https://youtu.be/PyhPsOnWIcA))
 
-![VCOM-Readings](https://github.com/user-attachments/assets/bfa58f1d-2aea-4549-b0de-a95d5cc39637)
+
+My theory of how is the internal glass structure:
+
+![VCOM-Readings](https://github.com/user-attachments/assets/8a0622b6-8950-4242-a4d1-5f0252710e11)
+
+As a resume, even without using this special Waveform, the VCOM readings show:
+
+* A normal reading of 250 to 600 mV on normal room temperature
+* A very low reading of 10 to 40 mV if you leave the naked display for 5 minutes in a freezer temperature of -18 ° Celsius (This is a temperature where any normal display will fail to work anyways since the fluids stop to be liquid)
+* A zero reading if the FPC cable is disconnected or completely broken because of a hit
+* A very high reading, actually the top most Voltage of VCOM that the PMIC can achieve, of 5100 mV if the display is smashed and layer broken touching each other
+
 
 
  
