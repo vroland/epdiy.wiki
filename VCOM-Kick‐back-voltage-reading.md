@@ -45,7 +45,7 @@ As a resume, even without using this special Waveform, the VCOM readings show:
 * A normal reading of 250 to 600 mV on normal room temperature
 * A very low reading of 10 to 40 mV if you leave the naked display for 5 minutes in a freezer temperature of -18 ° Celsius (This is a temperature where any normal display will fail to work anyways since the fluids stop to be liquid)
 * A zero reading if the FPC cable is disconnected or completely broken because of a hit
-* A very high reading, actually the top most Voltage of VCOM that the PMIC can achieve, of 5100 mV if the display is smashed and layer broken touching each other
+* A very high reading, actually the top most Voltage of VCOM that the PMIC can achieve, of 5100 mV if the display is smashed and the layers are broken touching each other as in the right side of the graphic above.
 
 
 
