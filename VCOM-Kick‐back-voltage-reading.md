@@ -4,7 +4,7 @@ This special feature is only available for epdiy PCB's with TPS65185 on board (v
 
 [Datasheet of the TPS65185](https://www.ti.com/product/TPS65185) PMIC and DC to DC booster
 
-The question came out in [Issue 393](https://github.com/vroland/epdiy/issues/393):
+The question came out in [Issue 393](https://github.com/vroland/epdiy/issues/393) and the is a pending to be reviewed [Pull-Request 395](https://github.com/vroland/epdiy/pull/395):
 
    > Would it be possible to detect a smashed epaper display by reading this value and compare it against a certain threshold value?
 
