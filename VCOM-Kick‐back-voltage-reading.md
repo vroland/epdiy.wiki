@@ -14,6 +14,7 @@ For starters I will reproduce exactly what is stated on page 21 of the official 
 
    > SECTION 8.3.7.1 Kick-Back Voltage Measurement
 
+```
 TPS65185x can perform a voltage measurement on the VCOM pin to determine the kick-back voltage of the panel. This allows in-system calibration of VCOM. To perform a kick-back voltage measurement, follow these steps:
 
 • Pull the WAKEUP pin and the PWRUP pin high to enable all output rails.
@@ -23,8 +24,7 @@ TPS65185x can perform a voltage measurement on the VCOM pin to determine the kic
 • When the measurement is complete, the ACQC (Acquisition Complete) bit in the INT1 register is set and the nINT pin is pulled low.
 • The measurement result is stored in the VCOM[8:0] bits of the VCOM1 and VCOM2 register.
 The measurement result is not automatically programmed into nonvolatile memory. Changing the power-up default is described in the following paragraph.
-
-_______________________________________________________________
+```
 
 **Now some remarks:** We do not have the original NULL waveform but we got the hint from Wenting that in fact, is a waveform full of 0 (Zeros) that mean "no action" in every pixel. Grayscale or MODE_DU waveforms so usually have 2's (LIGHTEN) or 1's (DARKEN) that are triggering the Gate negative or positive MOSFETs per pixels, that let pass the -15 (Darken) or the +15 (Lighten) to each pixel so we can show the image. It does that in many pushes, sometimes up to 30, in professional Eink controllers. 
 
