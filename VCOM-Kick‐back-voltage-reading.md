@@ -35,4 +35,8 @@ Codewise I will document this further adding a PR that will enable sending this 
 
 My thesis is that normal VCOM values for different Display I tested ranged from 270 mV to 550 mV (Is really not the real VCOM from fabricant, is just a reference voltage reading). 
 When you break the Glass substrate with a hammer or crack that joins the various layers, you are really making a short circuit, connecting VCOM with it's nearest layer. Now this is pure theory just backed up by our experience documenting this feature (Check [video here](https://youtu.be/PyhPsOnWIcA))
+
+![VCOM-Readings](https://github.com/user-attachments/assets/bfa58f1d-2aea-4549-b0de-a95d5cc39637)
+
+
  
